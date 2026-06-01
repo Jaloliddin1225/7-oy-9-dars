@@ -1,0 +1,118 @@
+{% extends 'base.html' %}
+{% load static %}
+
+
+
+{% block page_header %}
+<section class="hero">
+    <div class="hero-inner">
+        <div class="hero-badge">
+            <i class="fa-solid fa-rocket"></i> O'quv markazi
+        </div>
+        <h1 class="hero-title">Bilimingizni <span class="highlight">kengaytiring</span></h1>
+        <p class="hero-sub">Professional kurslar va tajribali o'qituvchilar bilan muvaffaqiyat sari qadam tashlang.</p>
+    </div>
+</section>
+{% endblock page_header %}
+
+{% block content %}
+
+<section class="section" id="courses">
+    <div class="section-header">
+        <h2 class="section-title">
+            <i class="fa-solid fa-book-open-reader"></i>
+            Barcha Kurslar
+        </h2>
+        <span class="section-count">{{ courses.count }} ta kurs</span>
+    </div>
+
+    {% if courses %}
+    <div class="cards-grid">
+        {% for course in courses %}
+        <div class="card course-card">
+            <div class="card-img-wrap">
+                {% if course.poster %}
+                    <img src="{{ course.poster.url }}" alt="{{ course.name }}" class="card-img">
+                {% else %}
+                    <div class="card-img-placeholder">
+                        <i class="fa-solid fa-book"></i>
+                    </div>
+                {% endif %}
+                <div class="card-badge">
+                    <i class="fa-solid fa-users"></i> {{ course.students.count }} student
+                </div>
+            </div>
+            <div class="card-body">
+                <h3 class="card-title">{{ course.name }}</h3>
+                {% if course.description %}
+                    <p class="card-desc">{{ course.description|truncatechars:90 }}</p>
+                {% endif %}
+                <div class="card-meta">
+                    <span><i class="fa-regular fa-calendar"></i> {{ course.created|date:"d.m.Y" }}</span>
+                </div>
+                <a href="{% url 'course_students' course.id %}" class="btn btn-primary">
+                    <i class="fa-solid fa-eye"></i> Studentlarni ko'rish
+                </a>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    {% else %}
+    <div class="empty-state">
+        <i class="fa-solid fa-book-open"></i>
+        <p>Hali kurslar qo'shilmagan</p>
+    </div>
+    {% endif %}
+</section>
+
+<div class="section-divider"></div>
+
+
+<section class="section" id="students">
+    <div class="section-header">
+        <h2 class="section-title">
+            <i class="fa-solid fa-user-graduate"></i>
+            Barcha Studentlar
+        </h2>
+        <span class="section-count">{{ students.count }} ta student</span>
+    </div>
+
+    {% if students %}
+    <div class="students-grid">
+        {% for student in students %}
+        <a href="{% url 'student_detail' student.id %}" class="student-card">
+            <div class="student-avatar">
+                {% if student.photo %}
+                    <img src="{{ student.photo.url }}" alt="{{ student.full_name }}">
+                {% else %}
+                    <div class="avatar-placeholder">
+                        {{ student.full_name|first|upper }}
+                    </div>
+                {% endif %}
+            </div>
+            <div class="student-info">
+                <h4 class="student-name">{{ student.full_name }}</h4>
+                <span class="student-course">
+                    <i class="fa-solid fa-bookmark"></i> {{ student.course.name }}
+                </span>
+                {% if student.age %}
+                <span class="student-age">
+                    <i class="fa-solid fa-cake-candles"></i> {{ student.age }} yosh
+                </span>
+                {% endif %}
+            </div>
+            <div class="student-arrow">
+                <i class="fa-solid fa-chevron-right"></i>
+            </div>
+        </a>
+        {% endfor %}
+    </div>
+    {% else %}
+    <div class="empty-state">
+        <i class="fa-solid fa-user-slash"></i>
+        <p>Hali studentlar qo'shilmagan</p>
+    </div>
+    {% endif %}
+</section>
+
+{% endblock content %}
